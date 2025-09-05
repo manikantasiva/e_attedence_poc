@@ -1,0 +1,81 @@
+/* CSS Custom Properties (CSS Variables) for E-Attendance App */
+/* These variables correspond to the colors defined in colorConstants.js */
+
+:root {
+    /* Primary Colors */
+    --color-primary: #28a745;
+    --color-primary-light: #d4edda;
+    --color-primary-dark: #155724;
+    --color-primary-hover: #218838;
+
+    /* Secondary Colors */
+    --color-secondary: #6c757d;
+    --color-secondary-light: #f8f9fa;
+    --color-secondary-dark: #495057;
+
+    /* Status Colors */
+    --color-success: #28a745;
+    --color-success-light: #d4edda;
+    --color-success-dark: #155724;
+
+    --color-danger: #dc3545;
+    --color-danger-light: #f8d7da;
+    --color-danger-dark: #721c24;
+
+    --color-warning: #ffc107;
+    --color-warning-light: #fff3cd;
+    --color-warning-dark: #856404;
+
+    --color-info: #17a2b8;
+    --color-info-light: #d1ecf1;
+    --color-info-dark: #0c5460;
+
+    /* Neutral Colors */
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-gray-100: #f8f9fa;
+    --color-gray-200: #e9ecef;
+    --color-gray-300: #dee2e6;
+    --color-gray-400: #ced4da;
+    --color-gray-500: #adb5bd;
+    --color-gray-600: #6c757d;
+    --color-gray-700: #495057;
+    --color-gray-800: #343a40;
+    --color-gray-900: #212529;
+
+    /* Background Colors */
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f8f9fa;
+    --color-bg-sidebar: #f2f2f2;
+    --color-bg-card: #ffffff;
+    --color-bg-overlay: rgba(0, 0, 0, 0.5);
+
+    /* Border Colors */
+    --color-border-light: #e9ecef;
+    --color-border-medium: #dee2e6;
+    --color-border-dark: #adb5bd;
+
+    /* Text Colors */
+    --color-text-primary: #212529;
+    --color-text-secondary: #6c757d;
+    --color-text-muted: #6c757d;
+    --color-text-light: #ffffff;
+    --color-text-dark: #495057;
+
+    /* Shadow Colors */
+    --color-shadow-light: rgba(0, 0, 0, 0.1);
+    --color-shadow-medium: rgba(0, 0, 0, 0.15);
+    --color-shadow-dark: rgba(0, 0, 0, 0.25);
+
+    /* Employee Status Colors */
+    --color-employee-active: #28a745;
+    --color-employee-inactive: #6c757d;
+    --color-employee-on-leave: #ffc107;
+    --color-employee-terminated: #dc3545;
+
+    /* Attendance Status Colors */
+    --color-attendance-present: #28a745;
+    --color-attendance-absent: #dc3545;
+    --color-attendance-late: #ffc107;
+    --color-attendance-half-day: #17a2b8;
+}

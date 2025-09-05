@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { Container, Row, Col, Form, Button, Card } from "react-bootstrap";
+import { FaEye, FaEyeSlash, FaApple, FaGoogle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import "../styles/Login.css";
 
 export default function Login() {
-    const [form, setForm] = useState({ username: "", password: "" });
+    const [form, setForm] = useState({ fullName: "", email: "", password: "" });
+    const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -10,70 +15,92 @@ export default function Login() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Login data:", form);
-        // TODO: call API for login
+
+        // Check if email and password are not empty
+        if (form.email.trim() !== "" && form.password.trim() !== "") {
+            console.log("Login data:", form);
+            // TODO: Call API for login/register
+            // For now, navigate to dashboard
+            navigate("/dashboard");
+        } else {
+            alert("Please fill in both email and password fields");
+        }
+    };
+
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
     };
 
     return (
-        <Container fluid className="vh-100 d-flex align-items-center bg-light">
-            <Row className="w-100">
-                {/* Left side image */}
-                <Col
-                    md={6}
-                    className="d-md-flex align-items-center justify-content-center bg-white"
-                >
-                    <img
-                        src="/images/school-desk.jpg"
-                        alt="Login"
-                        className="img-fluid rounded shadow"
-                        style={{ maxHeight: "80%", objectFit: "cover" }}
-                    />
-                </Col>
+        <Container fluid className="login-container vh-100 d-flex align-items-center justify-content-center">
+            <Card className="login-card p-0 shadow-lg">
+                <Row className="g-0 h-100">
+                    {/* Left Side: Form */}
+                    <Col xs={12} md={5} className="login-form-col p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <h2 className="mb-3 mb-md-4 text-center text-md-start">Login</h2>
+                        <p className="mb-3 mb-md-4 text-center text-md-start text-muted">Sign in to your account</p>
 
-                {/* Right side form */}
-                <Col
-                    xs={12}
-                    md={6}
-                    className="d-flex align-items-center justify-content-center"
-                >
-                    <Card className="p-4 shadow-lg w-75" style={{ maxWidth: "400px" }}>
-                        <h3 className="text-center mb-4">E-Attendance Login</h3>
                         <Form onSubmit={handleSubmit}>
-                            <Form.Group controlId="username" className="mb-3">
+
+                            <Form.Group controlId="email" className="mb-3">
                                 <Form.Control
-                                    type="text"
-                                    name="username"
-                                    placeholder="Username"
-                                    value={form.username}
+                                    type="email"
+                                    name="email"
+                                    placeholder="Email"
+                                    className="custom-input"
+                                    value={form.email}
                                     onChange={handleChange}
                                     required
                                 />
                             </Form.Group>
 
                             <Form.Group controlId="password" className="mb-3">
-                                <Form.Control
-                                    type="password"
-                                    name="password"
-                                    placeholder="Password"
-                                    value={form.password}
-                                    onChange={handleChange}
-                                    required
-                                />
+                                <div className="password-input-wrapper">
+                                    <Form.Control
+                                        type={showPassword ? "text" : "password"}
+                                        name="password"
+                                        placeholder="Password"
+                                        className="custom-input"
+                                        value={form.password}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                    <span className="password-toggle-icon" onClick={togglePasswordVisibility}>
+                                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                    </span>
+                                </div>
                             </Form.Group>
 
-                            <Button type="submit" variant="primary" className="w-100 mb-3">
+                            <Button type="submit" className="w-100 mb-3 custom-submit-btn">
                                 Login
                             </Button>
                         </Form>
-                        <p className="text-center mb-0">
-                            Don’t have an account?{" "}
-                            <a href="/register" className="text-decoration-none">
-                                Register
-                            </a>
+
+                        <p className="text-center mb-3 text-muted">Or sign in with</p>
+                        <div className="d-flex justify-content-center mb-4">
+                            <Button className="social-btn apple-btn me-2">
+                                <FaApple /> Apple
+                            </Button>
+                            <Button className="social-btn google-btn">
+                                <FaGoogle /> Google
+                            </Button>
+                        </div>
+
+                        <p className="text-center mt-auto text-muted">
+                            Don't have an account? <a href="/register" className="text-decoration-none">Sign up</a>
                         </p>
-                    </Card>
-                </Col>
-            </Row>
+                    </Col>
+
+                    {/* Right Side: Image */}
+                    <Col xs={12} md={7} className="login-image-col d-flex align-items-center justify-content-center">
+                        <img
+                            src="/images/school-desk.jpg"
+                            alt="Login"
+                            className="login-image img-fluid"
+                        />
+                    </Col>
+                </Row>
+            </Card>
         </Container>
     );
 }
